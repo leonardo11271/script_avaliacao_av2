@@ -1,10 +1,13 @@
 SELECT
-    u.nome,
-    u.email,
-    u.tipo_perfil    
-FROM jornalista j
-    INNER JOIN
-        usuario u ON  j.fk_usuario =  u.id_usuario
-WHERE u.tipo_perfil = 'JORNALISTA'
-ORDER BY u.nome ASC; 
- 
+     h.status_aplicado
+FROM 
+    historico_revisao h
+        INNER JOIN
+    usuario u ON h.fk_usuario = u.id_usuario
+        INNER JOIN
+            jornalista j ON n.id_noticia = n.fk_noticia
+        
+        
+WHERE h.status_aplicado = 'PUBLICADA'
+ORDER BY n.titulo ASC
+limit 3;
